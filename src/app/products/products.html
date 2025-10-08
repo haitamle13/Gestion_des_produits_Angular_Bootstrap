@@ -1,0 +1,53 @@
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h5 class="card-title mb-4 text-primary">Gestion des Produits</h5>
+
+      <!-- Zone de recherche -->
+      <div class="row g-2 align-items-center mb-4">
+        <div class="col-md-6">
+          <input [(ngModel)]="Keyword" type="text" class="form-control" placeholder="Rechercher un produit...">
+        </div>
+        <div class="col-auto">
+          <button (click)="search()" class="btn btn-outline-primary">
+            <i class="bi bi-search"></i> Rechercher
+          </button>
+        </div>
+      </div>
+
+      <!-- Liste des produits -->
+      @if (products.length > 0) {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+            <tr>
+              <th scope="col">#ID</th>
+              <th scope="col">Nom</th>
+              <th scope="col">Prix (DH)</th>
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+              @for (p of products; track p.id) {
+                <tr>
+                  <td>{{ p.id }}</td>
+                  <td>{{ p.name }}</td>
+                  <td>{{ p.price | currency:'MAD':'symbol-narrow' }}</td>
+                  <td class="text-end">
+                    <button (click)="deleteProduct(p)" class="btn btn-sm btn-danger">
+                      <i class="bi bi-trash"></i> Supprimer
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="alert alert-info text-center" role="alert">
+          Aucun produit trouvé.
+        </div>
+      }
+    </div>
+  </div>
+</div>
